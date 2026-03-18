@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web Animasi Keren</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(270deg, #0f172a, #020617);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px;
+      animation: fadeDown 1.5s ease;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    p {
+      color: #94a3b8;
+    }
+
+    .btn {
+      background: cyan;
+      color: black;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: scale(1.1);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      margin: 15px;
+      padding: 20px;
+      width: 250px;
+      border-radius: 15px;
+      text-align: center;
+      transition: 0.4s;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+    }
+
+    /* ANIMASI */
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🚀 Website Animasi</h1>
+    <p>By Kamu 😎</p>
+    <button class="btn" onclick="alert('Halo Bro! 🔥')">Klik Saya</button>
+  </header>
+
+  <div class="container">
+    <div class="card">🔥 Project 1</div>
+    <div class="card">⚡ Project 2</div>
+    <div class="card">🚀 Project 3</div>
+  </div>
+
+  <footer>
+    © 2026 Website Keren
+  </footer>
+
+  <script>
+    // Animasi muncul saat scroll
+    const cards = document.querySelectorAll('.card');
+
+    window.addEventListener('scroll', () => {
+      cards.forEach(card => {
+        let position = card.getBoundingClientRect().top;
+        let screenHeight = window.innerHeight;
+
+        if (position < screenHeight - 50) {
+          card.style.opacity = 1;
+          card.style.transform = "translateY(0)";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
